@@ -25,6 +25,7 @@ This will:
 2. Install all packages from `Brewfile`
 3. Symlink configs into `~/.config`, `~/.zshrc` into `$HOME`, and scripts into `~/.local/bin` via `stow`
 4. Install tmux plugins via TPM
+5. Install the pinned Rexessions session picker for Rex
 
 After that, open a new shell and you're done. Neovim plugins install automatically on first launch.
 
@@ -36,6 +37,7 @@ After that, open a new shell and you're done. Neovim plugins install automatical
 | [Git](https://git-scm.com) (with [delta](https://github.com/dandavison/delta)) | `git/` |
 | [Neovim](https://neovim.io) (LazyVim) | `nvim/` |
 | [Tmux](https://github.com/tmux/tmux) | `tmux/` |
+| [Rex](https://www.superlogical.com/rex) | `rex/` |
 | [Zellij](https://zellij.dev) | `zellij/` |
 | [Starship](https://starship.rs) | `starship/` |
 | [Ghostty](https://ghostty.org) | `ghostty/` |
@@ -47,6 +49,23 @@ After that, open a new shell and you're done. Neovim plugins install automatical
 | [Yazi](https://yazi-rs.github.io) | `yazi/` |
 
 Linux-only configs (Hyprland, etc.) live under `linux/` and are ignored by Stow on macOS.
+
+## Rex
+
+To install just the Rex package from the dotfiles directory, run `bash rex/install-rexessions.sh` and `stow --restow rex`. Open **Reload Config** from Rex's command palette to activate the shortcuts. They use the same Ctrl+S prefix as tmux.
+
+| Shortcut | Action |
+|---|---|
+| Ctrl+S, then f | Find and switch sessions with Rexessions |
+| Ctrl+S, then h or v | Split right or down |
+| Ctrl+S, then r | Reload configuration |
+| Ctrl+S, then [ | Enter copy mode |
+| Ctrl+S twice | Send Ctrl+S to the focused terminal |
+| Option+1 through Option+9 | Jump to a numbered tab |
+
+Rexessions needs `fzf` and `jq` from the Brewfile. Enable **Remote Control** in Rex Settings if you want it to switch sessions after you make a selection.
+
+In **Settings → Interface → Toolbar**, select **Above**. In **Settings → Themes**, import `~/.config/rex/themes/catppuccin-mocha.conf` as the dark palette.
 
 ## Zsh structure
 

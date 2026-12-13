@@ -16,6 +16,10 @@ fi
 echo "==> Installing Homebrew packages..."
 brew bundle
 
+echo "==> Installing Rex config and session picker..."
+bash rex/install-rexessions.sh "$HOME/.config/rex"
+stow --restow rex
+
 echo "==> Symlinking dotfiles..."
 stow --restow alacritty atuin btop ghostty git k9s lazygit nvim starship television tmux yazi zellij
 stow --restow --target="$HOME" zsh bin
